@@ -358,7 +358,7 @@ class Process extends EventEmitter {
     return this.#stderr ??= new WriteStream(2);
   }
   // --- cwd ---
-  #cwd = "/";
+  #cwd = "/archive/v_1/";
   chdir(cwd2) {
     this.#cwd = cwd2;
   }
@@ -798,7 +798,7 @@ globalThis.console = workerdConsole;
 const index = {
   fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/")) {
+    if (url.pathname.startsWith("/archive/v_1/api/")) {
       return Response.json({
         name: "Cloudflare"
       });
